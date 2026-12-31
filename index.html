@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aula ao vivo</title>
+<link rel="stylesheet" href="sala.css">
+</head>
+<body>
+<!-- Entrada: só o nome, usado no chat -->
+<div id="entrada" class="entrada" hidden>
+  <form id="formEntrada" class="entrada-card">
+    <span class="selo">🔴 AO VIVO</span>
+    <h2 id="entradaTitulo"></h2>
+    <label for="nome">Seu primeiro nome</label>
+    <input id="nome" autocomplete="given-name" maxlength="30" required placeholder="Ex.: Ana">
+    <button type="submit">ENTRAR NA AULA</button>
+  </form>
+</div>
+
+<main class="pagina">
+  <h1 id="titulo"></h1>
+  <div class="grade">
+    <section class="coluna-video">
+      <div class="palco" id="palco">
+        <video id="video" playsinline webkit-playsinline preload="auto" muted></video>
+        <div id="telaFim" class="tela tela-fim" hidden><strong>Broadcast encerrado!</strong></div>
+        <button id="ativarSom" class="ativar-som" hidden>🔇 Toque para ativar o som</button>
+        <div class="barra-video" id="barraVideo" hidden>
+          <span class="ao-vivo"><i></i> AO VIVO</span>
+          <span class="assistindo">👁 <b id="assistindo">0</b></span>
+          <button id="telaCheia" aria-label="Tela cheia">⛶</button>
+        </div>
+      </div>
+      <div id="oferta" class="oferta" hidden>
+        <div class="oferta-topo">
+          <strong id="ofertaTitulo"></strong>
+          <span class="vagas"><span id="vagasTexto">0%</span> das vagas preenchidas</span>
+        </div>
+        <div class="barra"><div id="vagasBarra"></div></div>
+        <div class="preco"><s id="ofertaDe"></s> <b id="ofertaParcela"></b> <span id="ofertaAvista"></span></div>
+        <a id="ofertaBotao" class="botao-oferta" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+
+    <aside class="coluna-chat">
+      <div class="abas"><span class="aba ativa">Chat</span></div>
+      <div class="painel" id="painelChat">
+        <ul id="mensagens" class="mensagens"></ul>
+        <div id="chatFim" class="chat-fim" hidden>💬 Chat encerrado!</div>
+        <form id="formChat" class="envio">
+          <input id="texto" maxlength="200" placeholder="Digite sua mensagem..." autocomplete="off">
+          <button aria-label="Enviar">➤</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+  <footer class="rodape"><span>🛡 SITE SEGURO</span><span>🔒 PRIVACIDADE PROTEGIDA</span></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="sala.js"></script>
+</body>
+</html>
